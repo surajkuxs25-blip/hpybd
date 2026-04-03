@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial;
+    color: white;
+    background: black;
+}
+
+/* Background animation (stars) */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Center box */
+.box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+/* Typing text */
+#title {
+    font-size: 40px;
+    border-right: 3px solid white;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Input */
+input {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* Button */
+button {
+    margin-top: 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+/* Glow */
+button:hover {
+    background: pink;
+    box-shadow: 0 0 15px pink;
+}
+
+/* Shake animation */
+.shake {
+    animation: shake 0.3s;
+}
+@keyframes shake {
+    0% {transform: translateX(0);}
+    25% {transform: translateX(-5px);}
+    50% {transform: translateX(5px);}
+    75% {transform: translateX(-5px);}
+    100% {transform: translateX(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="box">
+<h1 id="title"></h1>
+
+<input type="password" id="pass" placeholder="Enter Secret 🔐">
+<br>
+<button onclick="check()">Unlock 💖</button>
+
+<p id="error"></p>
+</div>
+
+<script>
+// ⭐ Background stars
+let canvas = document.getElementById("bg");
+let ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<100;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*2
+    });
+}
+
+function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+        ctx.fill();
+    });
+}
+setInterval(drawStars,50);
+
+// ✨ Typing title
+let text = "💖 Secret Surprise For Anjali Aunty 💖";
+let i = 0;
+
+function type(){
+    if(i < text.length){
+        document.getElementById("title").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,50);
+    }
+}
+type();
+
+// 🔐 Password check
+function check(){
+    let p = document.getElementById("pass").value;
+
+    if(p === "anjali"){
+        document.body.innerHTML = "<h1 style='text-align:center;margin-top:40vh;'>Unlocking Surprise... 🎉</h1>";
+        setTimeout(()=>{
+            window.location.href = "surprise.html";
+        },1500);
+    } else {
+        let box = document.querySelector(".box");
+        box.classList.add("shake");
+        document.getElementById("error").innerHTML="❌ Wrong Password";
+        setTimeout(()=>box.classList.remove("shake"),300);
+    }
+}
+</script>
+
+</body>
+</html>
